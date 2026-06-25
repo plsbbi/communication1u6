@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáo viên tạo: Ms Lê Hằng English</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatEffect {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #feedd2, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .patterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .pattern-item {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: floatEffect 7s ease-in-out infinite;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: #d1345b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            border-left: 6px solid #ff4d4d;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 6px 20px rgba(255, 77, 77, 0.12);
+        }
+
+        .warning-title {
+            font-weight: bold;
+            color: #cc0000;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .exercise-title {
+            background: #4a148c;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 14px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 40px 0 20px 0;
+            box-shadow: 0 4px 15px rgba(74, 20, 140, 0.2);
+            display: inline-block;
+        }
+
+        .context-box {
+            background: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid #00acc1;
+            padding: 15px 20px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            border: 2px solid #fff;
+            transition: transform 0.2s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .btn-option {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-bottom: 5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-weight: 500;
+            color: #334155;
+            outline: none;
+        }
+
+        .btn-option:hover:not(:disabled) {
+            transform: scale(1.015) translateY(-2px);
+            border-bottom-width: 7px;
+            background-color: #f8fafc;
+        }
+
+        .btn-option:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .btn-option.correct {
+            background-color: #dcfce7 !important;
+            border-color: #4ade80 !important;
+            border-bottom-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: bold;
+        }
+
+        .btn-option.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #f87171 !important;
+            border-bottom-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: bold;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .explanation-box {
+            margin-top: 25px;
+            background: #f0fdfa;
+            border: 2px dashed #0d9488;
+            border-radius: 18px;
+            padding: 20px;
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-section {
+            margin-bottom: 14px;
+        }
+        .exp-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-title {
+            font-weight: bold;
+            color: #0f766e;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .exp-content {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #334155;
+            padding-left: 15px;
+            border-left: 3px solid #ccfbf1;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: white;
+            border: none;
+            border-bottom: 6px solid #9d174d;
+            border-radius: 20px;
+            padding: 16px 40px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(219, 39, 119, 0.35);
+            transition: all 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 12px 28px rgba(219, 39, 119, 0.45);
+            border-bottom-width: 8px;
+        }
+
+        .btn-submit:active {
+            transform: translateY(5px);
+            border-bottom-width: 2px;
+        }
+
+        .result-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            margin-top: 30px;
+            border: 3px solid #f472b6;
+        }
+
+        .score-text {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #db2777;
+            margin-bottom: 15px;
+        }
+
+        .teacher-advice {
+            background: #fff1f2;
+            border: 2px dashed #fda4af;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .teacher-avatar {
+            font-weight: bold;
+            color: #9d174d;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .advice-content {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #374151;
+            font-style: italic;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div class="patterns" id="patterns-container"></div>
+
+    <div class="container">
+        <header>
+            <h1>Giáo viên tạo: Ms Lê Hằng English</h1>
+            <p>🚀 Ứng Dụng Thực Hành Hội Thoại & Giao Tiếp Tiếng Anh Toàn Diện 🚀</p>
+        </header>
+
+        <div class="warning-box">
+            <div class="warning-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="warning-content">
+                Các em học sinh lưu ý: Đây là những dạng bài tập tương tác phản xạ hội thoại vô cùng quan trọng. Ngay sau khi chọn đáp án, hệ thống sẽ mở <strong>khung phân tích chi tiết 4 bước độc quyền</strong> của cô Lê Hằng. Hãy đọc kỹ phần dịch nghĩa, phân tích văn phong phản xạ giao tiếp để hiểu bản chất vì sao các đáp án kia không phù hợp nhé!
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-section">
+            <button class="btn-submit" onclick="submitQuiz()">🎉 NỘP BÀI NHẬN ĐÁNH GIÁ 🎉</button>
+        </div>
+
+        <div id="result-card" class="result-card">
+            <h2>Kết Quả Làm Bài</h2>
+            <div class="score-text" id="score-display">0/0</div>
+            <div class="teacher-advice">
+                <div class="teacher-avatar">👩‍🏫 Lời khuyên từ cô Lê Hằng:</div>
+                <div class="advice-content" id="advice-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.1); // G5
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.2);
+                }
+            } catch (e) { console.log(e); }
+        }
+
+        const quizData = [
+            // Exercise 12
+            {
+                ex: "Exercise 12: Complete the conversation between Nick and Jasmine",
+                context: "Đoạn hội thoại mở đầu khi Nick hỏi Jasmine về thời khóa biểu tuần học.",
+                question: "Nick: (1)____________?<br>Jasmine: Oh, I love Thursday. I have English and science in the morning and PE in the afternoon. They are all my favorite subjects.",
+                options: [
+                    "What is your favorite day of the week?",
+                    "Yeah, that’s what I like best about her",
+                    "It’s so hard to remember all the names and events",
+                    "What’s your favorite subject then?",
+                    "I like learning about people and places around the world"
+                ],
+                correct: 0,
+                translation: "Nick: Ngày yêu thích nhất trong tuần của bạn là gì?<br>Jasmine: Ồ, mình thích thứ Năm. Mình có môn Tiếng Anh và Khoa học vào buổi sáng, thể dục vào buổi chiều. Tất cả đều là môn học yêu thích của mình.",
+                details: {
+                    "A": "What is your favorite day of the week?: Ngày yêu thích nhất trong tuần của bạn là gì? (Câu hỏi về thời gian/ngày tháng)",
+                    "B": "Yeah, that’s what I like best about her: Ừ, đó là điều mình thích nhất ở cô ấy (Câu khẳng định, chỉ người)",
+                    "C": "It’s so hard to remember all the names and events: Thật khó để nhớ tất cả tên và sự kiện (Câu bày tỏ quan điểm/khó khăn)",
+                    "D": "What’s your favorite subject then?: Vậy môn học yêu thích của bạn là gì? (Câu hỏi chuyển chủ đề)",
+                    "E": "I like learning about people and places around the world: Mình thích học về con người và địa điểm trên khắp thế giới (Câu bày tỏ sở thích)"
+                },
+                why_correct: "Câu trả lời của Jasmine bắt đầu bằng 'Oh, I love Thursday' (Ồ, mình thích thứ Năm). Do đó, câu hỏi của Nick bắt buộc phải hỏi về ngày yêu thích trong tuần để logic ăn khớp.",
+                why_wrong: "Các phương án khác (B, C, D, E) không chứa từ hỏi hoặc nội dung liên quan đến ngày trong tuần ('Thursday'), làm câu hội thoại mất logic."
+            },
+            {
+                ex: "Exercise 12: Complete the conversation between Nick and Jasmine",
+                context: "Nick phàn nàn về việc học môn Lịch sử (History).",
+                question: "Nick: I hate Thursday. I have History on Thursday. (2)____________ .",
+                options: [
+                    "It’s so hard to remember all the names and events",
+                    "What is your favorite day of the week?",
+                    "Yeah, that’s what I like best about her",
+                    "What’s your favorite subject then?",
+                    "I like learning about people and places around the world"
+                ],
+                correct: 0,
+                translation: "Nick: Mình ghét thứ Năm. Mình có môn Lịch sử vào thứ Năm. Thật khó để nhớ tất cả tên và sự kiện.",
+                details: {
+                    "A": "It’s so hard to remember all the names and events: Thật khó để nhớ tất cả tên và sự kiện (Câu nêu lý do cụ thể)",
+                    "B": "What is your favorite day of the week?: Ngày yêu thích nhất trong tuần của bạn là gì?",
+                    "C": "Yeah, that’s what I like best about her: Ừ, đó là điều mình thích nhất ở cô ấy",
+                    "D": "What’s your favorite subject then?: Vậy môn học yêu thích của bạn là gì?",
+                    "E": "I like learning about people and places around the world: Mình thích học về con người và địa điểm trên khắp thế giới"
+                },
+                why_correct: "Nick đang phàn nàn 'I hate Thursday' vì phải học môn 'History' (Lịch sử). Môn Lịch sử đặc trưng bởi việc phải ghi nhớ rất nhiều mốc thời gian, tên nhân vật và sự kiện. Do đó phương án nói về sự khó khăn khi nhớ sự kiện hoàn toàn phù hợp để giải thích cho lý do tại sao cậu ấy ghét.",
+                why_wrong: "Các phương án còn lại đều lạc đề. Câu (B), (D) là câu hỏi không thể đứng ở vị trí cuối câu trần thuật của Nick. Câu (C) nói về một giáo viên nữ chưa xuất hiện ở đoạn này. Câu (E) nói về sở thích địa lý."
+            },
+            {
+                ex: "Exercise 12: Complete the conversation between Nick and Jasmine",
+                context: "Jasmine không đồng ý với Nick và hỏi ngược lại cậu ấy.",
+                question: "Jasmine: Really? I think history is interesting. I like learning historical stories. (3)____________ ?",
+                options: [
+                    "What’s your favorite subject then?",
+                    "What is your favorite day of the week?",
+                    "Yeah, that’s what I like best about her",
+                    "It’s so hard to remember all the names and events",
+                    "I like learning about people and places around the world"
+                ],
+                correct: 0,
+                translation: "Jasmine: Thật sao? Mình nghĩ lịch sử thú vị mà. Mình thích học các câu chuyện lịch sử. Vậy môn học yêu thích của bạn là gì?",
+                details: {
+                    "A": "What’s your favorite subject then?: Vậy môn học yêu thích của bạn là gì? (Câu hỏi tìm kiếm thông tin môn học khác)",
+                    "B": "What is your favorite day of the week?: Ngày yêu thích nhất trong tuần của bạn là gì?",
+                    "C": "Yeah, that’s what I like best about her: Ừ, đó là điều mình thích nhất ở cô ấy",
+                    "D": "It’s so hard to remember all the names and events: Thật khó để nhớ tất cả tên và sự kiện",
+                    "E": "I like learning about people and places around the world: Mình thích học về con người và địa điểm trên khắp thế giới"
+                },
+                why_correct: "Ngay sau câu trống này, Nick trả lời 'I like Geography' (Mình thích môn Địa lý). Câu trả lời về tên một môn học chứng tỏ câu hỏi trước đó của Jasmine phải dùng để hỏi về môn học yêu thích ('favorite subject').",
+                why_wrong: "Các phương án B, C, D, E không có chức năng hỏi về môn học, không tạo tiền đề cho câu trả lời về môn Địa lý của Nick ở lượt lời tiếp theo."
+            },
+            {
+                ex: "Exercise 12: Complete the conversation between Nick and Jasmine",
+                context: "Nick giải thích lý do tại sao mình thích môn Địa lý.",
+                question: "Nick: I like Geography. (4)____________ . And I love the teacher too. Ms. Amber is a friendly teacher.",
+                options: [
+                    "I like learning about people and places around the world",
+                    "What is your favorite day of the week?",
+                    "Yeah, that’s what I like best about her",
+                    "It’s so hard to remember all the names and events",
+                    "What’s your favorite subject then?"
+                ],
+                correct: 0,
+                translation: "Nick: Mình thích môn Địa lý. Mình thích học về con người và các địa điểm trên khắp thế giới. Và mình cũng yêu quý giáo viên nữa. Cô Amber là một giáo viên thân thiện.",
+                details: {
+                    "A": "I like learning about people and places around the world: Mình thích học về con người và địa điểm trên khắp thế giới (Bổ nghĩa định nghĩa môn học)",
+                    "B": "What is your favorite day of the week?: Ngày yêu thích nhất trong tuần của bạn là gì?",
+                    "C": "Yeah, that’s what I like best about her: Ừ, đó là điều mình thích nhất ở cô ấy",
+                    "D": "It’s so hard to remember all the names and events: Thật khó để nhớ tất cả tên và sự kiện",
+                    "E": "What’s your favorite subject then?: Vậy môn học yêu thích của bạn là gì?"
+                },
+                why_correct: "Môn Địa lý (Geography) chuyên nghiên cứu về bản đồ, quốc gia, con người và vùng đất khắp thế giới ('people and places around the world'). Câu này giải nghĩa rất logic cho việc tại sao Nick thích Địa lý.",
+                why_wrong: "Các câu hỏi (B, E) không phù hợp vị trí này. Câu (D) nói về sự khó chịu với lịch sử. Câu (C) nói về lời khen một giáo viên nhưng mệnh đề phía sau mới là câu giới thiệu cô giáo lần đầu ('Ms. Amber is...'), ta không thể dùng 'about her' trước khi giới thiệu tên cô ấy."
+            },
+            {
+                ex: "Exercise 12: Complete the conversation between Nick and Jasmine",
+                context: "Kết thúc hội thoại, hai bạn đồng tình về tính cách của cô giáo Amber.",
+                question: "Jasmine: She doesn’t teach my class. But I hear she’s fun, and she doesn’t give much homework.<br>Nick: (5) ____________ .",
+                options: [
+                    "Yeah, that’s what I like best about her",
+                    "What is your favorite day of the week?",
+                    "It’s so hard to remember all the names and events",
+                    "What’s your favorite subject then?",
+                    "I like learning about people and places around the world"
+                ],
+                correct: 0,
+                translation: "Jasmine: Cô ấy không dạy lớp mình. Nhưng mình nghe nói cô ấy rất vui vẻ và không cho nhiều bài tập về nhà.<br>Nick: Ừ, đó chính là điều mình thích nhất ở cô ấy đấy.",
+                details: {
+                    "A": "Yeah, that’s what I like best about her: Ừ, đó là điều mình thích nhất ở cô ấy (Sự đồng thuận ý kiến)",
+                    "B": "What is your favorite day of the week?: Ngày yêu thích nhất trong tuần của bạn là gì?",
+                    "C": "It’s so hard to remember all the names and events: Thật khó để nhớ tất cả tên và sự kiện",
+                    "D": "What’s your favorite subject then?: Vậy môn học yêu thích của bạn là gì?",
+                    "E": "I like learning about people and places around the world: Mình thích học về con người và địa điểm trên khắp thế giới"
+                },
+                why_correct: "Jasmine liệt kê ưu điểm của cô Amber: 'fun' (vui) và 'doesn't give much homework' (ít bài tập). Nick là học sinh trực tiếp của cô nên việc tán thành 'that's what I like best about her' (đó là điều mình thích nhất ở cô ấy) hoàn toàn hợp lý.",
+                why_wrong: "Tất cả các câu từ B đến E đều lạc đề hoàn toàn, không liên quan đến việc tiếp nối lời nhận xét về cô giáo Amber ở cuối bài."
+            },
+
+            // Exercise 13
+            {
+                ex: "Exercise 13: Complete the exchanges",
+                context: "Câu hỏi phản xạ về loại hình trường học nội trú.",
+                question: "1. “Do you go to boarding school?” – “ ____________ ”",
+                options: [
+                    "Yes, I do",
+                    "I have a class.",
+                    "Don’t do that",
+                    "I’m sorry I can’t"
+                ],
+                correct: 0,
+                translation: "“Bạn có học trường nội trú không?” – “Có, mình có học.”",
+                details: {
+                    "A": "Yes, I do: Có, mình có (Trợ động từ 'do' tương thích hoàn hảo)",
+                    "B": "I have a class.: Mình có một lớp học (Lạc đề ngữ cảnh)",
+                    "C": "Don’t do that: Đừng làm thế (Câu mệnh lệnh ngăn cản)",
+                    "D": "I’m sorry I can’t: Mình xin lỗi mình không thể (Dùng để từ chối lời mời/lời yêu cầu)"
+                },
+                why_correct: "Câu hỏi bắt đầu bằng trợ động từ 'Do' ('Do you...?'), câu trả lời ngắn chuẩn ngữ pháp trong tiếng Anh để khẳng định là 'Yes, I do'.",
+                why_wrong: "Phương án B sai ngữ cảnh giao tiếp. Phương án C dùng để ngăn cản ai đó làm việc xấu. Phương án D dùng để từ chối lời nhờ vả, không phải trả lời câu hỏi Yes/No."
+            },
+            {
+                ex: "Exercise 13: Complete the exchanges",
+                context: "Tình huống làm quen xã giao thông thường ngày đầu gặp mặt.",
+                question: "2. “Hi, Nam. Nice to meet you.” – “ ____________ ”",
+                options: [
+                    "Hi, Lan. Nice to meet you, too.",
+                    "Why?",
+                    "This is my friend.",
+                    "Hi, What’s your name?"
+                ],
+                correct: 0,
+                translation: "“Chào Nam. Rất vui được gặp bạn.” – “Chào Lan. Mình cũng rất vui được gặp bạn.”",
+                details: {
+                    "A": "Hi, Lan. Nice to meet you, too.: Chào Lan. Mình cũng rất vui được gặp bạn (Phản xạ đáp lại lịch sự)",
+                    "B": "Why?: Tại sao? (Thô lỗ trong giao tiếp làm quen)",
+                    "C": "This is my friend.: Đây là bạn của mình (Dùng để giới thiệu bên thứ ba)",
+                    "D": "Hi, What’s your name?: Chào, tên bạn là gì? (Người ta đã gọi tên mình là 'Hi, Nam' nên câu hỏi tên này bị thừa thãi, phi lý)"
+                },
+                why_correct: "Khi một người nói câu xã giao lịch sự 'Nice to meet you' (Rất vui được gặp bạn), quy tắc lịch sự tối thiểu trong giao tiếp tiếng Anh là đáp lại bằng cấu trúc tương đương kèm từ 'too' ở cuối.",
+                why_wrong: "B thô lỗ; C sai cấu trúc ngữ cảnh; D sai logic vì đối phương đã biết tên Nam rồi mới chào."
+            },
+            {
+                ex: "Exercise 13: Complete the exchanges",
+                context: "Hỏi về thời gian, tần suất học môn học cụ thể trên lớp.",
+                question: "3. “When do you have English?” – “ ____________ ”",
+                options: [
+                    "I have it on Monday and Friday.",
+                    "I have English at school",
+                    "I always learn English in the library.",
+                    "I don’t like English"
+                ],
+                correct: 0,
+                translation: "“Khi nào bạn có môn Tiếng Anh?” – “Mình có môn đó vào thứ Hai và thứ Sáu.”",
+                details: {
+                    "A": "I have it on Monday and Friday.: Mình có môn đó vào thứ Hai và thứ Sáu (Chỉ mốc thời gian cụ thể)",
+                    "B": "I have English at school: Mình có môn Tiếng Anh ở trường (Trả lời cho câu hỏi địa điểm 'Where')",
+                    "C": "I always learn English in the library.: Mình luôn học tiếng Anh trong thư viện (Trả lời cho câu hỏi địa điểm 'Where')",
+                    "D": "I don’t like English: Mình không thích tiếng Anh (Nêu quan điểm, không trả lời câu hỏi thời gian)"
+                },
+                why_correct: "Từ để hỏi là 'When' (Khi nào), yêu cầu câu trả lời phải cung cấp thông tin về thời gian. Cụm 'on Monday and Friday' đáp ứng hoàn hảo yêu cầu này.",
+                why_wrong: "Phương án B và C trả lời sai đích danh từ hỏi (bị nhầm sang nơi chốn). Phương án D trả lời lạc đề sở thích."
+            },
+            {
+                ex: "Exercise 13: Complete the exchanges",
+                context: "Hỏi về mức độ thường xuyên thực hiện hành động (Tần suất).",
+                question: "4. “How often do you study English?” – “ ____________ ”",
+                options: [
+                    "Twice a week",
+                    "I study English at home.",
+                    "I don’t go to school to learn English",
+                    "I learn English by reading books."
+                ],
+                correct: 0,
+                translation: "“Bạn có thường xuyên học tiếng Anh không?” – “Hai lần một tuần.”",
+                details: {
+                    "A": "Twice a week: Hai lần một tuần (Cụm từ chỉ tần suất hành động)",
+                    "B": "I study English at home.: Mình học tiếng Anh ở nhà (Trả lời vị trí/nơi chốn)",
+                    "C": "I don’t go to school to learn English: Mình không đến trường học tiếng Anh (Câu kể phủ định)",
+                    "D": "I learn English by reading books.: Mình học tiếng Anh bằng cách đọc sách (Trả lời phương thức 'How')"
+                },
+                why_correct: "Cụm câu hỏi 'How often' dùng để hỏi về mật độ, tần suất làm việc gì đó. Trả lời bằng 'Twice a week' (2 lần/tuần) là cấu trúc chuẩn xác nhất.",
+                why_wrong: "B trả lời cho 'Where'. D trả lời cho cách thức 'How'. C không liên quan trực tiếp đến số lần lặp lại của hành động."
+            },
+            {
+                ex: "Exercise 13: Complete the exchanges",
+                context: "Phong đưa ra lý do khách quan giải thích vì sao mọi người học tiếng Anh.",
+                question: "5. - Trung: “Why do you think most people learn English?\"<br>- Phong: “ ____________ ”",
+                options: [
+                    "Because it's useful to them",
+                    "Because I like it",
+                    "I hear it is very good",
+                    "All of them are"
+                ],
+                correct: 0,
+                translation: "- Trung: “Tại sao bạn nghĩ hầu hết mọi người học tiếng Anh?”<br>- Phong: “Bởi vì nó có ích đối với họ.”",
+                details: {
+                    "A": "Because it's useful to them: Bởi vì nó có ích cho họ (Tương thích ngôi 'most people' = 'them')",
+                    "B": "Because I like it: Bởi vì tôi thích nó (Sai đại từ, Trung hỏi về 'most people' chứ không hỏi bản thân Phong)",
+                    "C": "I hear it is very good: Mình nghe nói nó rất tốt (Văn phong mơ hồ, không giải thích trực diện lý do)",
+                    "D": "All of them are: Tất cả các đáp án đều đúng (Phương án bẫy gây nhiễu)"
+                },
+                why_correct: "Câu hỏi chứa chủ ngữ số nhiều 'most people' (hầu hết mọi người). Câu trả lời giải thích nguyên nhân bắt đầu bằng 'Because' và dùng tân ngữ 'them' để thay thế chính xác cho cụm từ 'most people' phía trên.",
+                why_wrong: "Phương án B sai chủ ngữ ('I' thay vì giải thích cho số đông). Phương án C không đi đúng trọng tâm câu hỏi nguyên nhân 'Why'. Do đó D sai."
+            },
+
+            // Exercise 14
+            {
+                ex: "Exercise 14: Arrange the sentences into a meaningful conversation",
+                context: "Tình huống Ally hỏi Brian về việc mua sắm đồ dùng học tập mới.",
+                question: "1. Sắp xếp các câu sau thành đoạn hội thoại hợp lý:<br>a. Ally: Hey Brian, do you need any new school supplies?<br>b. Ally: You should definitely try Office Depot. They have everything you need, and the prices are great!<br>c. Brian: I do! Where should I go to buy them?",
+                options: [
+                    "a - c - b",
+                    "a - b - c",
+                    "c - a - b",
+                    "b - a - c"
+                ],
+                correct: 0,
+                translation: "Thứ tự đúng:<br>a. Ally: Này Brian, cậu có cần mua đồ dùng học tập mới không?<br>c. Brian: Có chứ! Tớ nên đi đâu để mua chúng nhỉ?<br>b. Ally: Cậu chắc chắn nên thử cửa hàng Office Depot. Ở đó có mọi thứ cậu cần, và giá cả thì tuyệt vời!",
+                details: {
+                    "A": "a - c - b: Thứ tự diễn tiến logic, hỏi nhu cầu -> xác nhận + hỏi địa điểm -> gợi ý cửa hàng cụ thể",
+                    "B": "a - b - c: Sai, Ally đưa ra địa chỉ mua sắm khi Brian chưa kịp hỏi địa điểm ở đâu",
+                    "C": "c - a - b: Sai logic, Brian tự nhiên thốt lên trả lời khi Ally chưa đưa ra câu hỏi chào hỏi",
+                    "D": "b - a - c: Sai hoàn toàn, đoạn hội thoại không thể bắt đầu bằng một lời khuyên điểm mua sắm"
+                },
+                why_correct: "Câu (a) là câu khởi xướng mở đầu bằng từ chào hỏi 'Hey Brian' kèm câu hỏi nghi vấn dạng Yes/No. Câu (c) phản hồi lại câu hỏi đó bằng 'I do!' (Tớ có cần) kèm theo câu hỏi tiếp nối 'Where...'. Câu (b) đưa ra giải đáp cụ thể cho chữ 'Where' đó bằng cái tên 'Office Depot'.",
+                why_wrong: "Các phương án B, C, D đều phá vỡ mạch logic nhân quả: câu trả lời xuất hiện trước câu hỏi hoặc lời khuyên xuất hiện trước khi biết nhu cầu của đối phương."
+            },
+            {
+                ex: "Exercise 14: Arrange the sentences into a meaningful conversation",
+                context: "Cuộc hội thoại bàn luận về môn học yêu thích giữa Khoa học và Mỹ thuật.",
+                question: "2. Sắp xếp các câu sau thành đoạn hội thoại hợp lý:<br>a. Brian: I really like science. We do lots of fun experiments!<br>b. Ally: What’s your favorite subject in school, Brian?<br>c. Ally: That sounds interesting! I prefer art because I love to draw.",
+                options: [
+                    "b - a - c",
+                    "a - b - c",
+                    "c - a - b",
+                    "d - a - c- b"
+                ],
+                correct: 0,
+                translation: "Thứ tự đúng:<br>b. Ally: Môn học yêu thích của cậu ở trường là gì vậy Brian?<br>a. Brian: Tớ rất thích môn khoa học. Tụi tớ được làm rất nhiều thí nghiệm vui nhộn!<br>c. Ally: Nghe thú vị quá! Tớ thì thích mỹ thuật hơn vì tớ yêu việc vẽ tranh.",
+                details: {
+                    "A": "b - a - c: Thứ tự chuẩn xác: Câu hỏi chủ đề -> Câu trả lời sở thích cá nhân -> Câu nhận xét và đưa quan điểm đối lập",
+                    "B": "a - b - c: Sai, Brian tự nhiên đưa sở thích ra kể trước khi được hỏi",
+                    "C": "c - a - b: Sai, câu cảm thán 'That sounds interesting!' không có thông tin nền tảng đi trước để khen ngợi",
+                    "D": "a - c - b: Sai mạch tương tác hỏi đáp cơ bản"
+                },
+                why_correct: "Câu (b) đóng vai trò khơi mào đoạn hội thoại bằng câu hỏi trực tiếp 'What's your favorite subject...?'. Câu (a) là câu trả lời trực diện 'I really like science'. Câu (c) phản hồi lại thông tin của câu (a) bằng từ khóa liên kết 'That sounds interesting!' và đưa ra sở thích đối chiếu của bản thân.",
+                why_wrong: "Các trật tự khác đều khiến câu cảm thán hoặc câu trả lời bị đặt ở vị trí mồ côi, không có câu hỏi định hướng trước đó."
+            },
+            {
+                ex: "Exercise 14: Arrange the sentences into a meaningful conversation",
+                context: "Ally và Brian cùng nhau chia sẻ, đánh giá về ngôi trường mới của Brian.",
+                question: "3. Sắp xếp các câu sau thành đoạn hội thoại hợp lý:<br>a. Brian: It's great, Ally! The teachers are really nice.<br>b. Ally: Hi Brian! How's your new school?<br>c. Ally: Wow, that sounds like a wonderful school!<br>d. Brian: Yes, they are! And there's a big library.<br>e. Ally: That's good to hear. Are your classes interesting?",
+                options: [
+                    "b - a - e - d - c",
+                    "a - b - c - d - e",
+                    "b - e - a - d - c",
+                    "c - a - d - e - b"
+                ],
+                correct: 0,
+                translation: "Thứ tự đúng:<br>b. Ally: Chào Brian! Trường mới của cậu thế nào rồi?<br>a. Brian: Tuyệt lắm Ally! Các thầy cô giáo thực sự rất tốt bụng.<br>e. Ally: Thật mừng khi nghe vậy. Các lớp học của cậu có thú vị không?<br>d. Brian: Có chứ, các lớp học rất thú vị! Và còn có một thư viện lớn nữa.<br>c. Ally: Ồ, nghe có vẻ là một ngôi trường tuyệt vời!",
+                details: {
+                    "A": "b - a - e - d - c: Chuỗi hội thoại hoàn hảo từ tổng quan (trường thế nào) -> chi tiết (thầy cô, lớp học, cơ sở vật chất) -> chốt luận điểm",
+                    "B": "a - b - c - d - e: Sai từ câu đầu tiên vì tự trả lời khi chưa chào hỏi",
+                    "C": "b - e - a - d - c: Sai, câu (e) 'That's good to hear' chưa có câu thông báo tin tốt nào ở trước để nghe",
+                    "D": "c - a - d - e - b: Sai mạch cấu trúc ngữ pháp toàn diện"
+                },
+                why_correct: "Câu (b) mở đầu bằng lời chào 'Hi Brian!' và hỏi thăm tổng quan. Câu (a) trả lời khen ngợi thầy cô. Câu (e) nối tiếp bằng từ 'That's good to hear' (để tiếp nhận tin tốt về thầy cô ở câu a) đồng thời hỏi thêm về lớp học ('Are your classes interesting?'). Câu (d) bắt đầu bằng 'Yes, they are!' để khẳng định cho câu hỏi số nhiều ở câu (e). Cuối cùng câu (c) là lời tổng kết khen ngợi ngôi trường.",
+                why_wrong: "Các phương án nhiễu sắp xếp sai các cặp câu Hỏi - Đáp tương ứng (đặc biệt là cặp câu hỏi số nhiều 'Are your classes...' bắt buộc phải được trả lời bằng 'Yes, they are' ở câu d)."
+            }
+        ];
+
+        let questions = JSON.parse(JSON.stringify(quizData));
+        let userAnswers = {};
+
+        // Generate Floating Objects
+        const icons = ['⭐', '☁️', '✨', '🍎', '🍓', '🎈', '⚡'];
+        const patternContainer = document.getElementById('patterns-container');
+        for (let i = 0; i < 20; i++) {
+            const el = document.createElement('div');
+            el.className = 'pattern-item';
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 95 + 'vw';
+            el.style.top = Math.random() * 95 + 'vh';
+            el.style.animationDelay = Math.random() * 4 + 's';
+            el.style.animationDuration = (6 + Math.random() * 4) + 's';
+            patternContainer.appendChild(el);
+        }
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            let currentEx = "";
+
+            questions.forEach((q, idx) => {
+                if (q.ex !== currentEx) {
+                    currentEx = q.ex;
+                    const exTitle = document.createElement('div');
+                    exTitle.className = 'exercise-title';
+                    exTitle.innerText = currentEx;
+                    container.appendChild(exTitle);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `card-${idx}`;
+
+                const contextBox = document.createElement('div');
+                contextBox.className = 'context-box';
+                contextBox.innerHTML = `<strong>Gợi ý ngữ cảnh:</strong> ${q.context}`;
+                card.appendChild(contextBox);
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `<strong>Câu ${idx + 1}:</strong> ${q.question}`;
+                card.appendChild(qText);
+
+                let mappedOptions = q.options.map((opt, oIdx) => {
+                    return { text: opt, isCorrect: oIdx === q.correct, letter: String.fromCharCode(65 + oIdx) };
+                });
+
+                mappedOptions = shuffle(mappedOptions);
+
+                const grid = document.createElement('div');
+                grid.className = 'options-grid';
+
+                mappedOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-option';
+                    btn.innerHTML = `<strong>${opt.letter}.</strong> ${opt.text}`;
+                    btn.onclick = () => checkAnswer(idx, btn, opt.isCorrect, q);
+                    grid.appendChild(btn);
+                });
+
+                card.appendChild(grid);
+
+                const exp = document.createElement('div');
+                exp.className = 'explanation-box';
+                exp.id = `exp-${idx}`;
+                exp.innerHTML = `
+                    <div class="exp-section">
+                        <div class="exp-title">🌐 Bước 1: Dịch nghĩa toàn bộ hội thoại hoàn chỉnh</div>
+                        <div class="exp-content">${q.translation}</div>
+                    </div>
+                    <div class="exp-section">
+                        <div class="exp-title">📚 Bước 2: Dịch nghĩa chi tiết các phương án lựa chọn</div>
+                        <div class="exp-content">
+                            <strong>A.</strong> ${q.details.A || q.options[0]}<br>
+                            <strong>B.</strong> ${q.details.B || q.options[1]}<br>
+                            <strong>C.</strong> ${q.details.C || q.options[2]}<br>
+                            <strong>D.</strong> ${q.details.D || q.options[3]}<br>
+                            ${q.details.E ? `<strong>E.</strong> ${q.details.E}` : ''}
+                        </div>
+                    </div>
+                    <div class="exp-section">
+                        <div class="exp-title">✅ Bước 3: Giải thích lý do đáp án được chọn là đúng</div>
+                        <div class="exp-content">${q.why_correct}</div>
+                    </div>
+                    <div class="exp-section">
+                        <div class="exp-title">❌ Bước 4: Giải thích lý do các đáp án còn lại sai</div>
+                        <div class="exp-content">${q.why_wrong}</div>
+                    </div>
+                `;
+                card.appendChild(exp);
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(qIdx, btn, isCorrect, originalQ) {
+            const card = document.getElementById(`card-${qIdx}`);
+            const buttons = card.querySelectorAll('.btn-option');
+            buttons.forEach(b => b.disabled = true);
+
+            userAnswers[qIdx] = isCorrect;
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playSound('correct');
+                celebrate();
+            } else {
+                btn.classList.add('wrong');
+                playSound('wrong');
+                buttons.forEach(b => {
+                    const origLetter = String.fromCharCode(65 + originalQ.correct);
+                    if (b.innerText.trim().startsWith(origLetter + ".")) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+
+            document.getElementById(`exp-${qIdx}`).style.display = 'block';
+        }
+
+        // Confetti
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let pieces = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function celebrate() {
+            const colors = ['#f43f5e', '#10b981', '#3b82f6', '#eab308', '#a855f7'];
+            for(let i=0; i<50; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    spX: Math.random() * 4 - 2,
+                    spY: Math.random() * 4 + 4,
+                    rot: Math.random() * 360,
+                    rotSp: Math.random() * 4 - 2
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            pieces.forEach((p, i) => {
+                p.x += p.spX; p.y += p.spY; p.rot += p.rotSp;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+                if(p.y > canvas.height) pieces.splice(i, 1);
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        requestAnimationFrame(drawConfetti);
+
+        function submitQuiz() {
+            let score = 0;
+            questions.forEach((_, idx) => {
+                if (userAnswers[idx] === true) score++;
+            });
+
+            document.getElementById('score-display').innerText = `${score} / ${questions.length}`;
+            let advice = "";
+            const rate = score / questions.length;
+
+            if (rate === 1) {
+                advice = "Tuyệt cú mèo! 🎉 Các em đã làm đúng tất cả các câu hỏi phản xạ giao tiếp. Kiến thức ngữ pháp áp dụng thực tế của em rất đáng nể. Hãy phát huy nhé!";
+            } else if (rate >= 0.7) {
+                advice = "Kết quả rất tốt! 👍 Em chỉ sai sót một vài chỗ nhỏ do chưa đọc kỹ ngữ cảnh kết nối câu thôi. Xem lại thật kỹ phần giải thích 4 bước của từng câu sai nhé.";
+            } else if (rate >= 0.4) {
+                advice = "Cố gắng lên nào! Cần chú ý kỹ đến mối quan hệ giữa câu hỏi và câu trả lời (chủ ngữ, từ để hỏi). Đọc lại phần dịch nghĩa chi tiết để rút kinh nghiệm nhé.";
+            } else {
+                advice = "Đừng nản chí nhé học trò của cô! Hội thoại phản xạ luôn cần thời gian tích lũy. Hãy chép lại các mẫu câu giao tiếp này vào vở học và làm lại một lần nữa nhé!";
+            }
+
+            document.getElementById('advice-display').innerText = advice;
+            const resCard = document.getElementById('result-card');
+            resCard.style.display = 'block';
+            resCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
